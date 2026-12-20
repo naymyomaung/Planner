@@ -90,7 +90,6 @@ function App() {
               if (!onboardingName.trim()) return
               setProfile({ name: onboardingName.trim(), age: onboardingAge.trim(), bio: onboardingBio.trim() })
               setShowOnboarding(false)
-              setCoverOpen(true)
             }}>
               <div className="onboarding-flower">✿</div>
               <span className="eyebrow">WELCOME TO MY DAILY</span>

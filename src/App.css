@@ -681,7 +681,7 @@
 
 @media (max-width:800px){
   .topbar{height:58px;padding:0 16px}.desktop-nav{display:none}.top-actions button:not(.avatar){width:34px;height:34px}.top-actions .avatar{width:34px;height:34px}.brand{font-size:22px}.brand-mark{width:32px;height:32px}.top-popover{right:10px;top:54px;width:min(310px,calc(100vw - 20px))}.main-stage{padding:16px 12px 92px}.home-grid{grid-template-columns:1fr}.welcome-panel,.goals-panel,.today-panel,.challenge-panel,.recent-panel{grid-column:1;grid-row:auto}.welcome-panel{min-height:170px;padding:24px}.welcome-panel h1{font-size:27px}.goals-panel{order:2}.today-panel{order:3}.challenge-panel{order:4;display:grid;grid-template-columns:120px 1fr}.challenge-art{height:120px}.flower-art{font-size:60px}.recent-panel{order:5}.recent-list{grid-template-columns:1fr}.recent-list button{border-right:0;border-bottom:1px solid #eeeae1;padding:8px}.recent-list button:last-child{border:0}
-  .mobile-nav{position:fixed;display:flex;z-index:30;bottom:0;left:0;right:0;height:72px;background:rgba(255,253,248,.96);border-top:1px solid #dfdacd;box-shadow:0 -5px 20px rgba(90,82,66,.06)}.mobile-nav button{flex:1;border:0;background:none;color:#aaa49a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px}.mobile-nav button.active{color:#bd8e8c}
+  .mobile-nav{position:fixed;display:flex;z-index:100;bottom:0;left:0;right:0;height:72px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(255,253,248,.98);border-top:1px solid #dfdacd;box-shadow:0 -10px 28px rgba(90,82,66,.10);backdrop-filter:blur(16px)}.mobile-nav button{flex:1;min-width:0;height:60px;border:0;border-radius:14px;background:none;color:#aaa49a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px}.mobile-nav button.active{color:#ad7f7d;background:#f7efea}.mobile-nav button svg{width:20px;height:20px}
   .open-book{grid-template-columns:1fr;min-height:620px;margin-top:26px}.open-book:before{display:none}.right-page{display:block;border-left:0;border-top:1px solid #e6e0d4}.left-page{border:0}.book-page{padding:30px 24px}.bookmark-tabs{position:fixed;right:0;top:70px}.bookmark-tabs button{width:42px;height:34px;font-size:9px;writing-mode:vertical-rl}.bookmark-tabs button.active{width:48px}.planner-toolbar{top:-14px;min-width:240px}
   .challenges-layout{grid-template-columns:1fr}.challenge-head{grid-column:1}.challenge-head h1{font-size:23px}.streak-card{display:none}.flower-grid{grid-template-columns:repeat(5,1fr)}
   .knowledge-layout{padding:0}.knowledge-head{height:150px;padding:24px}.library-drawing{width:80px;font-size:45px}.article-grid{grid-template-columns:1fr}.article-art{height:130px}.category-row{overflow:auto}.category-row button{white-space:nowrap}
@@ -703,8 +703,8 @@
   .challenge-panel{grid-template-columns:105px 1fr;padding:10px}.challenge-art{height:112px}
   .challenge-info{padding:10px 4px 4px}.challenge-info h3{font-size:14px}
   .recent-panel{padding-bottom:10px}.recent-list button{height:54px;padding:6px 4px 6px 0}
-  .mobile-nav{height:68px;padding-bottom:env(safe-area-inset-bottom)}
-  .mobile-nav button{min-height:68px;font-size:9px}.mobile-nav button.active{background:linear-gradient(180deg,transparent 55%,rgba(211,177,174,.12))}
+  .mobile-nav{height:70px;padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
+  .mobile-nav button{height:60px;min-height:60px;font-size:9px}.mobile-nav button.active{background:#f7efea}
 
   .cover-screen{padding:20px}.cover-book{width:min(340px,82vw);height:min(560px,78vh);padding-top:95px}
   .cover-title{font-size:58px}.cover-subtitle{font-size:38px}.cover-owner{margin-top:24px}
