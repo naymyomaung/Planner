@@ -220,3 +220,11 @@ html[data-book-design="christmas"] .christmas-cover-svgs{display:block}
   .mobile-nav{height:68px}.mobile-nav button{height:58px;font-size:7.5px}
   .theme-options,.book-options{gap:7px}.theme-options strong,.book-options strong{font-size:10px}
 }
+
+@media (max-width:800px){
+  .page-top{gap:10px;padding-right:0}
+  .page-top h1{font-size:34px;margin:3px 0 8px}
+  .date-stamp{width:48px;height:48px;flex-basis:48px;margin-top:-2px}
+  .date-stamp strong{font-size:16px}
+  .date-stamp span{font-size:7px;margin-top:4px}
+}
