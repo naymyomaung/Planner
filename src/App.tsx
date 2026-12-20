@@ -227,8 +227,10 @@ function App() {
       {showSettings && (
         <div className="settings-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
           <div className="settings-modal">
-            <button className="settings-close" aria-label="Close settings" onClick={() => setShowSettings(false)}>×</button>
-            <span className="eyebrow">MY PLANNER</span><h2 id="settings-title">Settings</h2>
+            <div className="settings-header">
+              <div><span className="eyebrow">MY PLANNER</span><h2 id="settings-title">Settings</h2></div>
+              <button className="settings-close" aria-label="Close settings" onClick={() => setShowSettings(false)}>×</button>
+            </div>
             <section className="settings-section">
               <div className="settings-section-heading"><span>Theme</span><small>Choose your planner mood</small></div>
               <div className="theme-options">
