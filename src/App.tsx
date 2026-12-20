@@ -73,8 +73,8 @@ function App() {
   const [onboardingAge, setOnboardingAge] = useState('')
   const [onboardingBio, setOnboardingBio] = useState('')
   const [showSettings, setShowSettings] = useState(false)
-  const [theme, setTheme] = useStoredState<'default' | 'cute' | 'dark'>('plannerTheme', 'default')
-  const [bookDesign, setBookDesign] = useStoredState<'rose' | 'sage' | 'lavender' | 'midnight' | 'garden' | 'cottage'>('plannerBookDesign', 'rose')
+  const [theme, setTheme] = useStoredState<'default' | 'cute' | 'dark' | 'christmas'>('plannerTheme', 'default')
+  const [bookDesign, setBookDesign] = useStoredState<'rose' | 'sage' | 'lavender' | 'midnight' | 'garden' | 'cottage' | 'christmas'>('plannerBookDesign', 'rose')
   const [notificationsEnabled, setNotificationsEnabled] = useState(
     typeof Notification !== 'undefined' && Notification.permission === 'granted'
   )
@@ -198,6 +198,21 @@ function App() {
           </div>
         )}
         <div className={`cover-book ${isOpening ? 'opening' : ''}`}>
+          <svg className="christmas-cover-svgs" viewBox="0 0 420 620" aria-hidden="true">
+            <g className="christmas-corner">
+              <path d="M35 20L70 150L105 20Z" fill="#f7f1df"/>
+              <circle cx="70" cy="45" r="7" fill="#d66a67"/><circle cx="70" cy="72" r="7" fill="#f2c46d"/>
+              <circle cx="70" cy="99" r="7" fill="#d66a67"/><circle cx="70" cy="126" r="7" fill="#f2c46d"/>
+            </g>
+            <g className="christmas-bells">
+              <path d="M320 95c18-22 48-10 45 12-3 20-25 30-45 20-16-8-17-22 0-32Z" fill="#edc46b"/>
+              <circle cx="345" cy="143" r="7" fill="#b75d55"/>
+            </g>
+            <g className="christmas-snow" fill="#fffdf7">
+              <circle cx="290" cy="38" r="3"/><circle cx="330" cy="52" r="2"/><circle cx="360" cy="28" r="3"/>
+              <circle cx="55" cy="205" r="2"/><circle cx="94" cy="250" r="3"/><circle cx="370" cy="210" r="2"/>
+            </g>
+          </svg>
           <div className="cover-ribbon" />
           <div className="cover-flowers"><span>✿</span><span>❀</span></div>
           <div className="cover-title">My<br />Daily</div>
@@ -288,6 +303,7 @@ function App() {
                   ['default','Default','Cream'],
                   ['cute','Cute','Pastel'],
                   ['dark','Dark','Night'],
+                  ['christmas','Christmas','Festive'],
                 ] as const).map(([id,label,description])=>(
                   <button key={id} className={theme===id?'active':''} onClick={()=>setTheme(id)}>
                     <span className={`theme-preview ${id}`} />
@@ -307,6 +323,7 @@ function App() {
                   ['midnight','Midnight','midnight'],
                   ['garden','Garden Reward','garden'],
                   ['cottage','Cottage Reward','cottage'],
+                  ['christmas','Christmas','christmas'],
                 ] as const).map(([id,label,preview])=>{
                   const earnedBadges=JSON.parse(localStorage.getItem('earnedBadges')||'[]') as string[]
                   const unlocked=id==='garden'||id==='cottage'?earnedBadges.includes(id):true
