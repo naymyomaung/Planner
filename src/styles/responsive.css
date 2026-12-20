@@ -235,3 +235,25 @@ html[data-book-design="christmas"] .christmas-cover-svgs{display:block}
   .date-stamp strong{font-size:15px}.date-stamp span{font-size:6.5px;margin-top:3px}
   .bookmark-tabs{top:120px;right:-2px}.bookmark-tabs button{width:30px;height:36px;font-size:8px}.bookmark-tabs button.active{width:34px}
 }
+
+@media (max-width:800px){
+  .mobile-nav{height:64px;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .mobile-nav button{height:56px;border-radius:10px;font-size:7.5px;gap:1px}
+  .mobile-nav button svg{width:18px;height:18px}
+  .app-shell{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+
+  .open-book{overflow:hidden}
+  .page-top{position:relative;padding-right:58px;min-height:72px}
+  .date-stamp{position:absolute;right:4px;top:-2px;width:50px;height:38px;flex-basis:50px;margin:0;z-index:3;transform:rotate(1deg)}
+  .bookmark-tabs{position:absolute;right:-2px;top:82px;height:auto}
+  .bookmark-tabs button{position:relative;right:0;width:32px;height:34px;border-radius:7px 0 0 7px;margin:2px 0;padding:0;font-size:7.5px}
+  .bookmark-tabs button.active{width:36px}
+}
+
+@media (max-width:390px){
+  .mobile-nav{height:60px}.mobile-nav button{height:52px;font-size:7px}.mobile-nav button svg{width:17px;height:17px}
+  .app-shell{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+  .page-top{padding-right:52px}.date-stamp{width:46px;height:36px;flex-basis:46px}
+  .date-stamp strong{font-size:14px}.date-stamp span{font-size:6px}
+  .bookmark-tabs{top:78px}.bookmark-tabs button{width:30px;height:32px}.bookmark-tabs button.active{width:34px}
+}
