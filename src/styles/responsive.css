@@ -1,0 +1,178 @@
+html[data-theme="dark"] .topbar,html[data-theme="dark"] .mobile-nav,html[data-theme="dark"] .settings-modal{background:#353441;color:#ece7df}
+html[data-theme="dark"] .welcome-panel h1,html[data-theme="dark"] .panel-heading h2,html[data-theme="dark"] .book-page h1,html[data-theme="dark"] .page-top h1{color:#f1ede6}
+html[data-theme="dark"] .paper-panel p,html[data-theme="dark"] .paper-panel small,html[data-theme="dark"] .goal-row strong{color:#c7c0b7}
+html[data-book-design="rose"]{
+  --book-cover:#b4bea7;--book-cover-dark:#8f9c88;--book-ribbon:#e8c1bc;--book-accent:#c78f95;--book-page:#fffdf7;--book-shadow:#9da78f;
+}
+html[data-book-design="sage"]{
+  --book-cover:#98a991;--book-cover-dark:#71866d;--book-ribbon:#d3b58c;--book-accent:#7d9274;--book-page:#f9f8ef;--book-shadow:#7f9178;
+}
+html[data-book-design="lavender"]{
+  --book-cover:#aaa0ba;--book-cover-dark:#756c8b;--book-ribbon:#d6bdca;--book-accent:#91809f;--book-page:#fdfafd;--book-shadow:#81778f;
+}
+html[data-book-design="midnight"]{
+  --book-cover:#55546b;--book-cover-dark:#353548;--book-ribbon:#c89fa8;--book-accent:#b0a4c4;--book-page:#f7f5ed;--book-shadow:#3e3d51;
+}
+html[data-book-design="garden"]{
+  --book-cover:#aabf9d;--book-cover-dark:#718f65;--book-ribbon:#e0adba;--book-accent:#86a06f;--book-page:#fffdf4;--book-shadow:#7d966f;
+}
+html[data-book-design="cottage"]{
+  --book-cover:#c69b82;--book-cover-dark:#8d6955;--book-ribbon:#d6b59c;--book-accent:#b57e65;--book-page:#fffaf1;--book-shadow:#9e7e69;
+}
+html[data-book-design="christmas"]{
+  --book-cover:#315846;--book-cover-dark:#1f3b30;--book-ribbon:#c85d58;--book-accent:#d8bd67;--book-page:#fffdf5;--book-shadow:#8f2f32;
+}
+html[data-book-design] .cover-book{
+  background:var(--book-cover);
+  box-shadow:18px 20px 0 var(--book-shadow),25px 30px 40px rgba(61,54,43,.25);
+}
+html[data-book-design] .cover-book::before{background:linear-gradient(90deg,var(--book-cover-dark),var(--book-cover),var(--book-cover-dark))}
+html[data-book-design] .cover-ribbon{background:var(--book-ribbon)}
+html[data-book-design] .cover-title,html[data-book-design] .cover-subtitle{color:#fffdf5}
+html[data-book-design] .cover-owner{color:rgba(255,253,245,.92)}
+html[data-book-design] .open-book,html[data-book-design] .book-page,html[data-book-design] .journal-page,html[data-book-design] .inside-page{background:var(--book-page)}
+html[data-book-design] .open-book:before{background:linear-gradient(90deg,rgba(91,75,57,.04),color-mix(in srgb,var(--book-accent) 35%,transparent),rgba(255,255,255,.6),rgba(91,75,57,.08))}
+.christmas-cover-svgs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
+html[data-theme="christmas"] .christmas-cover-svgs,
+html[data-book-design="christmas"] .christmas-cover-svgs{display:block}
+.panel-actions{display:flex!important;gap:6px!important}.panel-actions button{margin:0!important}
+@keyframes openBook {
+  0% { transform:perspective(1500px) rotateY(0deg) translateX(0); box-shadow:18px 20px 0 #9da78f,25px 30px 40px rgba(61,54,43,.25); }
+  45% { transform:perspective(1500px) rotateY(-72deg) translateX(-8px); box-shadow:8px 15px 18px rgba(61,54,43,.20); }
+  78% { transform:perspective(1500px) rotateY(-142deg) translateX(-18px); opacity:1; }
+  100% { transform:perspective(1500px) rotateY(-178deg) translateX(-26px); opacity:0; box-shadow:0 8px 14px rgba(61,54,43,.10); }
+}
+@keyframes coverContentsFade { to { opacity:0; } }
+@keyframes coverFade { 70% { background:#eae6dc; } 100% { background:#f1ede3; } }
+.app-shell { animation:pagesReveal 650ms ease-out both; }
+@keyframes pagesReveal { from { opacity:0; } to { opacity:1; } }
+
+@media (max-width:800px){
+  .app-shell{min-height:100dvh;padding-bottom:calc(72px + env(safe-area-inset-bottom));}
+  .topbar{position:fixed}
+  .main-stage{padding-top:74px}
+  .top-actions{display:flex;margin-left:auto}
+  .top-popover{position:absolute;right:10px;left:auto;top:54px;bottom:auto;width:min(310px,calc(100vw - 20px))}
+  .cover-screen{padding:20px}
+  .cover-book{width:min(320px,82vw);height:min(560px,78vh);padding-top:86px}
+  .cover-title{font-size:58px}.cover-subtitle{font-size:38px}.cover-owner{margin-top:24px}
+  .cover-flowers{top:34px;gap:64px}
+  .open-button{bottom:36px;padding:12px 18px}
+  .book-inside{width:min(620px,92vw);height:min(520px,76vh)}
+  .topbar{height:58px;padding:0 16px}.desktop-nav{display:none}.top-actions button:not(.avatar){width:34px;height:34px}.top-actions .avatar{width:34px;height:34px}.brand{font-size:22px}.brand-mark{width:32px;height:32px}.top-popover{right:10px;top:54px;width:min(310px,calc(100vw - 20px))}.main-stage{padding:16px 12px 92px}.home-grid{grid-template-columns:1fr}.welcome-panel,.goals-panel,.today-panel,.challenge-panel,.recent-panel{grid-column:1;grid-row:auto}.welcome-panel{min-height:170px;padding:24px}.welcome-panel h1{font-size:27px}.goals-panel{order:2}.today-panel{order:3}.challenge-panel{order:4;display:grid;grid-template-columns:120px 1fr}.challenge-art{height:120px}.flower-art{font-size:60px}.recent-panel{order:5}.recent-list{grid-template-columns:1fr}.recent-list button{border-right:0;border-bottom:1px solid #eeeae1;padding:8px}.recent-list button:last-child{border:0}
+  .mobile-nav{position:fixed;display:flex;z-index:100;bottom:0;left:0;right:0;height:72px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(255,253,248,.98);border-top:1px solid #dfdacd;box-shadow:0 -10px 28px rgba(90,82,66,.10);backdrop-filter:blur(16px)}.mobile-nav button{flex:1;min-width:0;height:60px;border:0;border-radius:14px;background:none;color:#aaa49a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px}.mobile-nav button.active{color:#ad7f7d;background:#f7efea}  .mobile-nav button svg{width:20px;height:20px}
+  .mobile-nav button{padding:0 2px;font-size:8px}
+  .mobile-nav button.mobile-utility{margin-left:0}
+  .mobile-profile-avatar{width:20px;height:20px;border-radius:50%;background:#c7cbb7;color:#fff;display:grid;place-items:center;font-size:9px;font-weight:700}
+  .open-book{grid-template-columns:1fr;min-height:620px;margin-top:26px}.open-book:before{display:none}.right-page{display:block;border-left:0;border-top:1px solid #e6e0d4}.left-page{border:0}.book-page{padding:30px 24px}.bookmark-tabs{position:fixed;right:0;top:70px}.bookmark-tabs button{width:42px;height:34px;font-size:9px;writing-mode:vertical-rl}.bookmark-tabs button.active{width:48px}.planner-toolbar{top:-14px;min-width:240px}
+  .challenges-layout{grid-template-columns:1fr}.challenge-head{grid-column:1}.challenge-head h1{font-size:23px}.streak-card{display:none}.flower-grid{grid-template-columns:repeat(5,1fr)}
+  .knowledge-layout{padding:0}.knowledge-head{height:150px;padding:24px}.library-drawing{width:80px;font-size:45px}.article-grid{grid-template-columns:1fr}.article-art{height:130px}.category-row{overflow:auto}.category-row button{white-space:nowrap}
+  .notes-layout{grid-template-columns:1fr}.notes-index{display:flex;overflow:auto;padding:10px}.notes-index .panel-heading{display:none}.notes-index button{width:auto;min-width:120px;border:0}.journal-page{min-height:620px;padding:30px 24px}
+}
+
+@media (max-width:480px){
+  .topbar{height:62px;padding:0 14px;padding-top:env(safe-area-inset-top)}
+  .onboarding-backdrop{padding:14px}.onboarding-card{padding:22px 20px 24px;border-radius:16px}.onboarding-card h1{font-size:22px}.onboarding-flower{width:52px;height:52px}
+  .brand{font-size:20px}.brand-mark{width:34px;height:34px}.top-actions{gap:6px}
+  .main-stage{padding:12px 10px calc(86px + env(safe-area-inset-bottom))}
+  .paper-panel{border-radius:14px}
+  .welcome-panel{min-height:184px;padding:22px 20px;background:
+    radial-gradient(circle at 92% 18%,rgba(220,190,180,.22),transparent 24%),#fffdf7}
+  .date-line{font-size:10px}.welcome-panel h1{font-size:25px;line-height:1.25;margin:13px 0 5px}
+  .welcome-copy{font-size:12px}.quote-card{font-size:16px;padding:6px 9px}
+  .goals-panel,.today-panel,.recent-panel{padding:17px 16px}.panel-heading{margin-bottom:11px}
+  .panel-heading h2{font-size:16px}.goal-row{grid-template-columns:36px 1fr 38px;padding:11px 0}
+  .challenge-panel{grid-template-columns:105px 1fr;padding:10px}.challenge-art{height:112px}
+  .challenge-info{padding:10px 4px 4px}.challenge-info h3{font-size:14px}
+  .recent-panel{padding-bottom:10px}.recent-list button{height:54px;padding:6px 4px 6px 0}
+  .mobile-nav{height:70px;padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
+  .mobile-nav button{height:60px;min-height:60px;font-size:9px}.mobile-nav button.active{background:#f7efea}
+
+  .cover-screen{padding:20px}.cover-book{width:min(340px,82vw);height:min(560px,78vh);padding-top:95px}
+  .cover-title{font-size:58px}.cover-subtitle{font-size:38px}.cover-owner{margin-top:24px}
+  .cover-flowers{top:34px;gap:66px}.open-button{bottom:36px;padding:12px 18px}
+  .cover-screen.opening{
+    perspective:900px;
+  }
+  .cover-screen.opening .cover-book{
+    width:min(300px,78vw);
+    height:min(500px,72vh);
+    margin-left:calc(min(300px,78vw)*-.5);
+    margin-top:calc(min(500px,72vh)*-.5);
+    border-radius:14px 18px 18px 14px;
+    padding-top:82px;
+  }
+  .cover-screen.opening .cover-title{font-size:50px}
+  .cover-screen.opening .cover-subtitle{font-size:34px}
+  .book-inside{
+    width:min(600px,96vw);
+    height:min(500px,72vh);
+  }
+  .inside-right{
+    font-size:16px;
+  }
+  .turning-page{
+    box-shadow:6px 8px 14px rgba(61,54,43,.12);
+  }
+
+  .open-book{min-height:calc(100vh - 180px);border-radius:12px}.book-page{padding:26px 18px 24px}
+  .page-top h1{font-size:38px}.date-stamp{width:52px;height:58px}.grid-note{height:120px}
+  .bookmark-tabs{top:78px}.bookmark-tabs button{width:36px;height:44px;padding:3px 0}
+  .bookmark-tabs button.active{width:42px}
+
+  .challenge-head{padding:20px 18px}.challenge-head h1{font-size:21px}
+  .tracker-panel,.challenge-list{padding:17px}.flower-grid{grid-template-columns:repeat(5,1fr);gap:7px}
+  .challenge-head p{font-size:12px}.palette button{width:18px;height:18px}
+
+  .knowledge-head{height:145px;padding:20px}.knowledge-head h1{font-size:22px}
+  .knowledge-head p{max-width:220px;font-size:12px}.library-drawing{width:64px}
+  .category-row{margin:12px 0;padding:0 2px}.article-card{padding:10px}.article-card h3{font-size:15px}
+  .article-view{padding:24px 20px}.article-view h1{font-size:26px}
+
+  .notes-layout{gap:10px}.notes-index{margin:0 -2px}.journal-page{min-height:calc(100vh - 180px)}
+  .journal-page h1{font-size:29px}.pressed-flower{font-size:44px}.prompt{margin-top:18px}
+}
+
+/* No ruled or writing-guide lines in planner pages. */
+.book-page,
+.journal-page,
+.left-page,
+.right-page {
+  background-image:none !important;
+  background-color:#fffdf7;
+}
+
+.lined-note,
+.grid-note,
+.prompt textarea,
+.week-days textarea,
+.review-prompts textarea,
+.year-grid span {
+  background:transparent !important;
+  background-image:none !important;
+  border:0 !important;
+  box-shadow:none !important;
+}
+
+.lined-note,
+.grid-note,
+.prompt textarea,
+.week-days textarea,
+.review-prompts textarea {
+  padding:10px 12px;
+  border:0 !important;
+  border-radius:8px;
+  line-height:1.6;
+  background-color:rgba(250,247,238,.7) !important;
+}
+
+@media (max-width:800px){
+  .badge-section{grid-column:1;padding:18px}
+  .badge-card-grid{grid-template-columns:1fr}
+  .badge-reward{grid-template-columns:1fr}
+  .badge-image-wrap{height:190px}
+  .badge-copy{text-align:center}
+  .badge-progress{max-width:260px;margin:0 auto}
+  .download-badge{margin:0 auto}
+  .badge-section-heading{justify-content:center}
+}

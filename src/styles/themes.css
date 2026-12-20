@@ -1,0 +1,12 @@
+.book-preview.sage{background:#aab8a0}.book-preview.lavender{background:#cbbbd5}.book-preview.midnight{background:#55546b}.book-preview.garden{background:linear-gradient(135deg,#e9c0bc,#b5c4a3)}.book-preview.cottage{background:linear-gradient(135deg,#d8b09a,#aeb8a2)}.book-preview.christmas{background:linear-gradient(135deg,#315846 50%,#c75f5a 50%)}
+html[data-theme="cute"] .app-shell{background:radial-gradient(circle at 15% 10%,rgba(244,190,203,.30),transparent 22%),linear-gradient(135deg,#fbf1f3,#edf3df)}
+html[data-theme="christmas"] .app-shell{background:radial-gradient(circle at 8% 12%,rgba(255,255,255,.78),transparent 18%),linear-gradient(135deg,#edf3ed,#f6e9e3)}
+html[data-theme="christmas"] .paper-panel{border-color:#d9dfd2}
+html[data-theme="christmas"] .eyebrow{color:#9d5a55}
+html[data-theme="christmas"] .brand-mark{background:#a85d58}
+html[data-theme="default"] .paper-panel,
+html[data-theme="default"] .settings-modal,
+html[data-theme="default"] .top-popover,
+html[data-theme="default"] .open-book,
+html[data-theme="default"] .book-page,
+html[data-theme="default"] .journal-page{color:#514e49}
