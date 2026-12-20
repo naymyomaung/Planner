@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import {
   ArrowLeft, ArrowRight, Bell, BookOpen, CalendarDays, Check, ChevronLeft,
   ChevronRight, Flower2, Heart, Home,
-  Library, PenLine, Plus, Search, Sparkles, StickyNote,
+  Library, PenLine, Plus, Sparkles, StickyNote,
   Sun, Target, Trophy, X,
 } from 'lucide-react'
 import './App.css'
@@ -66,8 +66,7 @@ function App() {
   const [plannerPage, setPlannerPage] = useState<PlannerPage>('Daily')
   const [coverOpen, setCoverOpen] = useState(false)
   const [isOpening, setIsOpening] = useState(false)
-  const [activePopover, setActivePopover] = useState<'search' | 'notifications' | 'profile' | null>(null)
-  const [search, setSearch] = useState('')
+  const [activePopover, setActivePopover] = useState<'notifications' | 'profile' | null>(null)
   const [profile, setProfile] = useStoredState('myDailyProfile', null as null | { name: string; age: string; bio: string })
   const [showOnboarding, setShowOnboarding] = useState(!profile)
   const [onboardingName, setOnboardingName] = useState('')
@@ -139,20 +138,12 @@ function App() {
           ))}
         </nav>
         <div className="top-actions">
-          <button aria-label="Search" onClick={() => setActivePopover(activePopover === 'search' ? null : 'search')}><Search size={18} /></button>
           <button aria-label="Notifications" onClick={() => setActivePopover(activePopover === 'notifications' ? null : 'notifications')}><Bell size={18} /></button>
           <button className="avatar" aria-label="Profile" onClick={() => setActivePopover(activePopover === 'profile' ? null : 'profile')}>{profile?.name?.charAt(0).toUpperCase() || 'M'}</button>
         </div>
         {activePopover && (
           <div className="top-popover">
             <button className="popover-close" aria-label="Close" onClick={() => setActivePopover(null)}><X size={15} /></button>
-            {activePopover === 'search' && (
-              <>
-                <label>Search your planner</label>
-                <div className="search-box"><Search size={16} /><input autoFocus value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search pages..." /></div>
-                {['Daily Planner','Weekly Planner','Self-care Challenge','Gratitude Journal','Time Management'].filter((item)=>item.toLowerCase().includes(search.toLowerCase())).map((item)=><button key={item} className="popover-result" onClick={()=>{setActivePopover(null); setSection(item.includes('Challenge')?'challenges':item.includes('Journal')?'notes':item.includes('Management')?'knowledge':'planner')}}>{item}<ArrowRight size={14}/></button>)}
-              </>
-            )}
             {activePopover === 'notifications' && (
               <><label>Notifications</label><div className="notice-item"><span>✿</span><div><strong>Your 12-day streak</strong><small>One more step in your challenge.</small></div></div><div className="notice-item"><span>♡</span><div><strong>Weekly reflection</strong><small>Ready when you are.</small></div></div></>
             )}
