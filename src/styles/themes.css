@@ -30,6 +30,33 @@ html[data-theme="cute"] .theme-cute-decor{display:block}
 html[data-theme="dark"] .app-shell{background:radial-gradient(circle at 50% 0%,rgba(112,104,146,.25),transparent 28%),linear-gradient(135deg,#24232e,#302f3d)}
 html[data-theme="dark"] .paper-panel,html[data-theme="dark"] .settings-modal,html[data-theme="dark"] .topbar,html[data-theme="dark"] .top-popover,html[data-theme="dark"] .open-book,html[data-theme="dark"] .book-page,html[data-theme="dark"] .journal-page,html[data-theme="dark"] .mobile-nav{background:#353441;color:#f1ede6;border-color:#514f60}
 html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .welcome-copy,html[data-theme="dark"] .recent-list small,html[data-theme="dark"] .goal-row b{color:#c7c0b7}
+html[data-theme="dark"] .app-shell,
+html[data-theme="dark"] .app-shell h1,
+html[data-theme="dark"] .app-shell h2,
+html[data-theme="dark"] .app-shell h3,
+html[data-theme="dark"] .app-shell strong,
+html[data-theme="dark"] .app-shell b,
+html[data-theme="dark"] .app-shell label,
+html[data-theme="dark"] .app-shell input,
+html[data-theme="dark"] .app-shell textarea,
+html[data-theme="dark"] .app-shell button,
+html[data-theme="dark"] .settings-modal,
+html[data-theme="dark"] .settings-modal strong,
+html[data-theme="dark"] .settings-modal small,
+html[data-theme="dark"] .settings-modal label{color:#f4f0e8}
+html[data-theme="dark"] .app-shell small,
+html[data-theme="dark"] .app-shell p,
+html[data-theme="dark"] .app-shell time,
+html[data-theme="dark"] .settings-section-heading small,
+html[data-theme="dark"] .theme-options small,
+html[data-theme="dark"] .book-options small{color:#c9c3bb}
+html[data-theme="dark"] .theme-options button,
+html[data-theme="dark"] .book-options button,
+html[data-theme="dark"] .settings-modal input,
+html[data-theme="dark"] .settings-modal textarea,
+html[data-theme="dark"] .profile-action,
+html[data-theme="dark"] .desktop-nav button{background:#3d3c49;border-color:#656276}
+html[data-theme="dark"] .desktop-nav button.active{color:#fff}
 html[data-theme="dark"] .theme-dark-decor{display:block}
 .theme-dark-decor i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff3bd;box-shadow:0 0 8px #fff3bd;animation:twinkle 2.4s ease-in-out infinite}
 .theme-dark-decor i:nth-child(1){left:10%;top:18%}.theme-dark-decor i:nth-child(2){left:28%;top:48%;animation-delay:.5s}.theme-dark-decor i:nth-child(3){right:16%;top:20%;animation-delay:1s}.theme-dark-decor i:nth-child(4){right:8%;bottom:24%;animation-delay:1.5s}.theme-dark-decor i:nth-child(5){left:48%;bottom:12%;animation-delay:.8s}

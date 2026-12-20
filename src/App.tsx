@@ -166,20 +166,6 @@ function App() {
         <div className="theme-cute-decor"><span>♡</span><span>✿</span><span>♡</span></div>
         <div className="theme-dark-decor"><i /><i /><i /><i /><i /></div>
         <div className="theme-christmas-decor">
-          <svg className="christmas-tree" viewBox="0 0 180 220">
-            <path d="M90 18l42 58H104l34 48h-48v72H76v-72H28l34-48H48z" fill="#3f7555"/>
-            <path d="M90 18l42 58H104l34 48h-48v72H76v-72H28l34-48H48z" fill="none" stroke="#24533a" strokeWidth="7" strokeLinejoin="round"/>
-            <circle cx="62" cy="85" r="7" fill="#e6b85c"/><circle cx="112" cy="112" r="7" fill="#d66a67"/><circle cx="82" cy="145" r="7" fill="#f2df9d"/>
-            <path d="M90 5l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z" fill="#f2d474"/>
-          </svg>
-          <svg className="christmas-snowman" viewBox="0 0 150 190">
-            <circle cx="75" cy="130" r="45" fill="#fffdf7" stroke="#b9c8cb" strokeWidth="4"/>
-            <circle cx="75" cy="66" r="32" fill="#fffdf7" stroke="#b9c8cb" strokeWidth="4"/>
-            <circle cx="64" cy="58" r="4" fill="#5b5a56"/><circle cx="86" cy="58" r="4" fill="#5b5a56"/>
-            <path d="M75 68l24 8-24 5z" fill="#d66a67"/>
-            <path d="M44 34h62l-8-18H52z" fill="#3f5262"/>
-            <circle cx="75" cy="112" r="5" fill="#5b5a56"/><circle cx="75" cy="132" r="5" fill="#5b5a56"/>
-          </svg>
           {Array.from({length:18},(_,i)=><i key={i} />)}
         </div>
       </div>
