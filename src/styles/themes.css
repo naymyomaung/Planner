@@ -10,3 +10,56 @@ html[data-theme="default"] .top-popover,
 html[data-theme="default"] .open-book,
 html[data-theme="default"] .book-page,
 html[data-theme="default"] .journal-page{color:#514e49}
+
+/* Whole-project visual themes */
+.theme-decor{position:fixed;z-index:0;inset:74px 0 72px;pointer-events:none;overflow:hidden}
+.theme-default-sparkles,.theme-cute-decor,.theme-dark-decor,.theme-christmas-decor{display:none}
+
+html[data-theme="default"] .theme-default-sparkles{display:block}
+.theme-default-sparkles i{position:absolute;width:5px;height:5px;border-radius:50%;background:#dfaaa9;opacity:.28}
+.theme-default-sparkles i:nth-child(1){left:8%;top:22%}.theme-default-sparkles i:nth-child(2){right:12%;top:38%}.theme-default-sparkles i:nth-child(3){right:22%;bottom:18%}
+
+html[data-theme="cute"] .app-shell{background:radial-gradient(circle at 12% 20%,rgba(244,190,203,.42),transparent 18%),radial-gradient(circle at 88% 28%,rgba(190,211,174,.38),transparent 16%),linear-gradient(135deg,#fff7f8,#f2f5e9)}
+html[data-theme="cute"] .paper-panel,html[data-theme="cute"] .settings-modal,html[data-theme="cute"] .top-popover{border-radius:18px;border-color:#e7ccd1}
+html[data-theme="cute"] .eyebrow{color:#ad7e91}
+html[data-theme="cute"] .brand-mark,html[data-theme="cute"] .mobile-nav button.active{background:#efc8d1}
+html[data-theme="cute"] .theme-cute-decor{display:block}
+.theme-cute-decor span{position:absolute;font-family:'Caveat',cursive;color:#d4a2af;opacity:.22;font-size:38px}
+.theme-cute-decor span:nth-child(1){left:5%;top:18%}.theme-cute-decor span:nth-child(2){right:7%;top:24%}.theme-cute-decor span:nth-child(3){right:18%;bottom:14%}
+
+html[data-theme="dark"] .app-shell{background:radial-gradient(circle at 50% 0%,rgba(112,104,146,.25),transparent 28%),linear-gradient(135deg,#24232e,#302f3d)}
+html[data-theme="dark"] .paper-panel,html[data-theme="dark"] .settings-modal,html[data-theme="dark"] .topbar,html[data-theme="dark"] .top-popover,html[data-theme="dark"] .open-book,html[data-theme="dark"] .book-page,html[data-theme="dark"] .journal-page,html[data-theme="dark"] .mobile-nav{background:#353441;color:#f1ede6;border-color:#514f60}
+html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .welcome-copy,html[data-theme="dark"] .recent-list small,html[data-theme="dark"] .goal-row b{color:#c7c0b7}
+html[data-theme="dark"] .theme-dark-decor{display:block}
+.theme-dark-decor i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff3bd;box-shadow:0 0 8px #fff3bd;animation:twinkle 2.4s ease-in-out infinite}
+.theme-dark-decor i:nth-child(1){left:10%;top:18%}.theme-dark-decor i:nth-child(2){left:28%;top:48%;animation-delay:.5s}.theme-dark-decor i:nth-child(3){right:16%;top:20%;animation-delay:1s}.theme-dark-decor i:nth-child(4){right:8%;bottom:24%;animation-delay:1.5s}.theme-dark-decor i:nth-child(5){left:48%;bottom:12%;animation-delay:.8s}
+
+html[data-theme="christmas"] .app-shell{background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.9),transparent 24%),linear-gradient(135deg,#edf3ed,#f6e9e3)}
+html[data-theme="christmas"] .paper-panel{border-color:#d6dfd2}
+html[data-theme="christmas"] .eyebrow{color:#9d5a55}
+html[data-theme="christmas"] .brand-mark,html[data-theme="christmas"] .mobile-nav button.active{background:#bd6863;color:#fff}
+html[data-theme="christmas"] .theme-christmas-decor{display:block}
+.christmas-tree{position:absolute;left:18px;bottom:-8px;width:170px;height:auto;filter:drop-shadow(0 10px 12px rgba(61,54,43,.12))}
+.christmas-snowman{position:absolute;right:18px;bottom:-8px;width:145px;height:auto;filter:drop-shadow(0 10px 12px rgba(61,54,43,.10))}
+.theme-christmas-decor i{position:absolute;top:-15px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(255,255,255,.9);animation:snowfall linear infinite}
+.theme-christmas-decor i:nth-child(3n+1){left:8%;animation-duration:8s}.theme-christmas-decor i:nth-child(3n+2){left:34%;animation-duration:11s;animation-delay:-4s}.theme-christmas-decor i:nth-child(3n){left:64%;animation-duration:9s;animation-delay:-2s}.theme-christmas-decor i:nth-child(4n){left:82%;animation-duration:12s;animation-delay:-7s}.theme-christmas-decor i:nth-child(5n){left:92%;animation-duration:10s;animation-delay:-5s}
+
+html[data-book-design="rose"]{--book-cover:#b4bea7;--book-cover-dark:#8f9c88;--book-ribbon:#e8c1bc;--book-accent:#c78f95;--book-page:#fffdf7;--book-shadow:#9da78f}
+html[data-book-design="sage"]{--book-cover:#98a991;--book-cover-dark:#71866d;--book-ribbon:#d3b58c;--book-accent:#7d9274;--book-page:#f9f8ef;--book-shadow:#7f9178}
+html[data-book-design="lavender"]{--book-cover:#aaa0ba;--book-cover-dark:#756c8b;--book-ribbon:#d6bdca;--book-accent:#91809f;--book-page:#fdfafd;--book-shadow:#81778f}
+html[data-book-design="midnight"]{--book-cover:#55546b;--book-cover-dark:#353548;--book-ribbon:#c89fa8;--book-accent:#b0a4c4;--book-page:#f7f5ed;--book-shadow:#3e3d51}
+html[data-book-design="garden"]{--book-cover:#aabf9d;--book-cover-dark:#718f65;--book-ribbon:#e0adba;--book-accent:#86a06f;--book-page:#fffdf4;--book-shadow:#7d966f}
+html[data-book-design="cottage"]{--book-cover:#c69b82;--book-cover-dark:#8d6955;--book-ribbon:#d6b59c;--book-accent:#b57e65;--book-page:#fffaf1;--book-shadow:#9e7e69}
+html[data-book-design="christmas"]{--book-cover:#315846;--book-cover-dark:#1f3b30;--book-ribbon:#c85d58;--book-accent:#d8bd67;--book-page:#fffdf5;--book-shadow:#8f2f32}
+
+html[data-book-design] .cover-book{background:var(--book-cover);box-shadow:18px 20px 0 var(--book-shadow),25px 30px 40px rgba(61,54,43,.25)}
+html[data-book-design] .cover-book::before{background:linear-gradient(90deg,var(--book-cover-dark),var(--book-cover),var(--book-cover-dark))}
+html[data-book-design] .cover-ribbon{background:var(--book-ribbon)}
+html[data-book-design] .open-book,html[data-book-design] .book-page,html[data-book-design] .journal-page,html[data-book-design] .inside-page{background:var(--book-page)}
+html[data-book-design] .open-book:before{background:linear-gradient(90deg,rgba(91,75,57,.04),color-mix(in srgb,var(--book-accent) 35%,transparent),rgba(255,255,255,.6),rgba(91,75,55,.08))}
+html[data-book-design] .bookmark-tabs button.active,html[data-book-design] .desktop-nav button.active:after{background:var(--book-accent)}
+html[data-book-design] .brand-mark,html[data-book-design] .mobile-nav button.active{background:var(--book-accent)}
+html[data-book-design] .planner-toolbar,html[data-book-design] .settings-modal,html[data-book-design] .top-popover{border-color:color-mix(in srgb,var(--book-accent) 35%,#e2ded2)}
+
+@keyframes snowfall{0%{transform:translate3d(0,-20px,0) rotate(0)}50%{transform:translate3d(18px,45vh,0) rotate(180deg)}100%{transform:translate3d(-12px,95vh,0) rotate(360deg)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}

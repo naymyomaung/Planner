@@ -141,6 +141,11 @@ function App() {
           </div>
         )}
         <div className={`cover-book ${isOpening ? 'opening' : ''}`}>
+          <svg className="christmas-cover-svgs" viewBox="0 0 420 620" aria-hidden="true">
+            <g fill="#fffdf7"><circle cx="292" cy="38" r="3"/><circle cx="335" cy="58" r="2"/><circle cx="354" cy="30" r="3"/><circle cx="58" cy="210" r="2"/><circle cx="96" cy="255" r="3"/></g>
+            <path d="M35 20l35 130 35-130z" fill="#f7f1df"/><circle cx="70" cy="48" r="7" fill="#d66a67"/><circle cx="70" cy="76" r="7" fill="#f2c46d"/><circle cx="70" cy="104" r="7" fill="#d66a67"/><circle cx="70" cy="132" r="7" fill="#f2c46d"/>
+            <path d="M320 95c18-22 48-10 45 12-3 20-25 30-45 20-16-8-17-22 0-32z" fill="#edc46b"/><circle cx="345" cy="143" r="7" fill="#b75d55"/>
+          </svg>
           <div className="cover-ribbon" />
           <div className="cover-flowers"><span>✿</span><span>❀</span></div>
           <div className="cover-title">My<br />Daily</div>
@@ -156,6 +161,28 @@ function App() {
 
   return (
     <div className="app-shell">
+      <div className="theme-decor" aria-hidden="true">
+        <div className="theme-default-sparkles"><i /><i /><i /></div>
+        <div className="theme-cute-decor"><span>♡</span><span>✿</span><span>♡</span></div>
+        <div className="theme-dark-decor"><i /><i /><i /><i /><i /></div>
+        <div className="theme-christmas-decor">
+          <svg className="christmas-tree" viewBox="0 0 180 220">
+            <path d="M90 18l42 58H104l34 48h-48v72H76v-72H28l34-48H48z" fill="#3f7555"/>
+            <path d="M90 18l42 58H104l34 48h-48v72H76v-72H28l34-48H48z" fill="none" stroke="#24533a" strokeWidth="7" strokeLinejoin="round"/>
+            <circle cx="62" cy="85" r="7" fill="#e6b85c"/><circle cx="112" cy="112" r="7" fill="#d66a67"/><circle cx="82" cy="145" r="7" fill="#f2df9d"/>
+            <path d="M90 5l7 14 15 2-11 11 3 15-14-7-14 7 3-15-11-11 15-2z" fill="#f2d474"/>
+          </svg>
+          <svg className="christmas-snowman" viewBox="0 0 150 190">
+            <circle cx="75" cy="130" r="45" fill="#fffdf7" stroke="#b9c8cb" strokeWidth="4"/>
+            <circle cx="75" cy="66" r="32" fill="#fffdf7" stroke="#b9c8cb" strokeWidth="4"/>
+            <circle cx="64" cy="58" r="4" fill="#5b5a56"/><circle cx="86" cy="58" r="4" fill="#5b5a56"/>
+            <path d="M75 68l24 8-24 5z" fill="#d66a67"/>
+            <path d="M44 34h62l-8-18H52z" fill="#3f5262"/>
+            <circle cx="75" cy="112" r="5" fill="#5b5a56"/><circle cx="75" cy="132" r="5" fill="#5b5a56"/>
+          </svg>
+          {Array.from({length:18},(_,i)=><i key={i} />)}
+        </div>
+      </div>
       <header className="topbar">
         <button className="brand" onClick={() => setSection('home')}><span className="brand-mark"><Flower2 size={19} /></span><span>my daily</span></button>
         <nav className="desktop-nav" aria-label="Main navigation">
