@@ -72,6 +72,9 @@ function App() {
   const [onboardingName, setOnboardingName] = useState('')
   const [onboardingAge, setOnboardingAge] = useState('')
   const [onboardingBio, setOnboardingBio] = useState('')
+  const [showSettings, setShowSettings] = useState(false)
+  const [theme, setTheme] = useStoredState<'default' | 'cute' | 'dark'>('plannerTheme', 'default')
+  const [bookDesign, setBookDesign] = useStoredState<'rose' | 'sage' | 'lavender' | 'midnight' | 'garden' | 'cottage'>('plannerBookDesign', 'rose')
   const [notificationsEnabled, setNotificationsEnabled] = useState(
     typeof Notification !== 'undefined' && Notification.permission === 'granted'
   )
@@ -160,6 +163,11 @@ function App() {
 
   useEffect(() => setActivePopover(null), [section])
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    document.documentElement.dataset.bookDesign = bookDesign
+  }, [theme, bookDesign])
+
   if (!coverOpen) {
     return (
       <div className={`cover-screen ${isOpening ? 'opening' : ''}`}>
@@ -242,7 +250,7 @@ function App() {
               </>
             )}
             {activePopover === 'profile' && (
-              <><div className="profile-card"><div>{profile?.name?.charAt(0).toUpperCase() || 'M'}</div><span><strong>{profile?.name || 'Mia'}</strong><small>{profile?.age ? `${profile.age} · ` : ''}Personal planner</small></span></div>{profile?.bio && <p className="profile-bio">{profile.bio}</p>}<button className="profile-action" onClick={()=>setSection('notes')}>My journal</button><button className="profile-action" onClick={()=>setSection('challenges')}>My challenges</button></>
+              <><div className="profile-card"><div>{profile?.name?.charAt(0).toUpperCase() || 'M'}</div><span><strong>{profile?.name || 'Mia'}</strong><small>{profile?.age ? `${profile.age} · ` : ''}Personal planner</small></span></div>{profile?.bio && <p className="profile-bio">{profile.bio}</p>}<button className="profile-action" onClick={()=>setSection('notes')}>My journal</button><button className="profile-action" onClick={()=>setSection('challenges')}>My challenges</button><button className="profile-action settings-action" onClick={()=>{setShowSettings(true);setActivePopover(null)}}>Settings</button></>
             )}
           </div>
         )}
@@ -266,6 +274,54 @@ function App() {
           )
         })}
       </nav>
+      {showSettings && (
+        <div className="settings-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+          <div className="settings-modal">
+            <button className="settings-close" aria-label="Close settings" onClick={()=>setShowSettings(false)}>×</button>
+            <span className="eyebrow">MY PLANNER</span>
+            <h2 id="settings-title">Settings</h2>
+
+            <section className="settings-section">
+              <div className="settings-section-heading"><div><span>Theme</span><small>Choose your planner mood</small></div></div>
+              <div className="theme-options">
+                {([
+                  ['default','Default','Cream'],
+                  ['cute','Cute','Pastel'],
+                  ['dark','Dark','Night'],
+                ] as const).map(([id,label,description])=>(
+                  <button key={id} className={theme===id?'active':''} onClick={()=>setTheme(id)}>
+                    <span className={`theme-preview ${id}`} />
+                    <strong>{label}</strong><small>{description}</small>
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            <section className="settings-section">
+              <div className="settings-section-heading"><div><span>Book design</span><small>Cover and spine style</small></div></div>
+              <div className="book-options">
+                {([
+                  ['rose','Rose Pink','sage'],
+                  ['sage','Soft Sage','sage'],
+                  ['lavender','Lavender','lavender'],
+                  ['midnight','Midnight','midnight'],
+                  ['garden','Garden Reward','garden'],
+                  ['cottage','Cottage Reward','cottage'],
+                ] as const).map(([id,label,preview])=>{
+                  const earnedBadges=JSON.parse(localStorage.getItem('earnedBadges')||'[]') as string[]
+                  const unlocked=id==='garden'||id==='cottage'?earnedBadges.includes(id):true
+                  return (
+                    <button key={id} className={bookDesign===id?'active':''} disabled={!unlocked} onClick={()=>setBookDesign(id)}>
+                      <span className={`book-preview ${preview}`}>{!unlocked?'🔒':'✿'}</span>
+                      <strong>{label}</strong><small>{unlocked?'Available':'Complete a 30-day challenge'}</small>
+                    </button>
+                  )
+                })}
+              </div>
+            </section>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
