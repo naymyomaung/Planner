@@ -257,3 +257,18 @@ html[data-book-design="christmas"] .christmas-cover-svgs{display:block}
   .date-stamp strong{font-size:14px}.date-stamp span{font-size:6px}
   .bookmark-tabs{top:78px}.bookmark-tabs button{width:30px;height:32px}.bookmark-tabs button.active{width:34px}
 }
+
+@media (max-width:800px){
+  .app-shell{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  .mobile-nav{height:58px;padding:3px 4px calc(3px + env(safe-area-inset-bottom));box-shadow:0 -5px 16px rgba(90,82,66,.08)}
+  .mobile-nav button{height:52px;border-radius:9px;font-size:7px;gap:0}
+  .mobile-nav button svg{width:16px;height:16px}
+  .mobile-nav button span{line-height:1}
+}
+
+@media (max-width:390px){
+  .app-shell{padding-bottom:calc(54px + env(safe-area-inset-bottom))}
+  .mobile-nav{height:54px;padding:2px 3px calc(2px + env(safe-area-inset-bottom))}
+  .mobile-nav button{height:50px;font-size:6.5px}
+  .mobile-nav button svg{width:15px;height:15px}
+}
