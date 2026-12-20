@@ -72,12 +72,93 @@ function App() {
   const [onboardingName, setOnboardingName] = useState('')
   const [onboardingAge, setOnboardingAge] = useState('')
   const [onboardingBio, setOnboardingBio] = useState('')
+  const [notificationsEnabled, setNotificationsEnabled] = useState(
+    typeof Notification !== 'undefined' && Notification.permission === 'granted'
+  )
+  const [notificationSentKeys, setNotificationSentKeys] = useStoredState<string[]>('notificationSentKeys', [])
+  const [notificationSettings, setNotificationSettings] = useStoredState('notificationSettings', {
+    challengeReminder: true,
+    weeklyReview: true,
+    dailyPlanner: true,
+  })
 
   const openPlanner = () => {
     if (isOpening) return
     setIsOpening(true)
     window.setTimeout(() => setCoverOpen(true), 1100)
   }
+
+  const requestNotifications = async () => {
+    if (!('Notification' in window)) return
+    const permission = await Notification.requestPermission()
+    setNotificationsEnabled(permission === 'granted')
+  }
+
+  useEffect(() => {
+    if (!notificationsEnabled) return
+    const timer = window.setInterval(() => {
+      const now = new Date()
+      const dateKey = getYangonDateKey(now)
+      const reminders: Array<{ enabled: boolean; key: string; title: string; body: string }> = [
+        { enabled: notificationSettings.dailyPlanner, key: `daily-${dateKey}`, title: 'My Daily Planner', body: 'Open today’s planner and set one small intention.' },
+        { enabled: notificationSettings.challengeReminder, key: `challenge-${dateKey}`, title: 'Bloom Challenge', body: 'A new day is ready. Complete today’s challenge square.' },
+        { enabled: notificationSettings.weeklyReview, key: `review-${dateKey}`, title: 'Weekly Reflection', body: 'Take a gentle moment to review your week.' },
+      ]
+      const hour = now.getHours()
+      const minute = now.getMinutes()
+      if (hour === 8 && minute === 0) sendReminder(reminders[0])
+      if (hour === 20 && minute === 0) sendReminder(reminders[1])
+      if (now.getDay() === 0 && hour === 18 && minute === 0) sendReminder(reminders[2])
+
+      function sendReminder(reminder: { enabled: boolean; key: string; title: string; body: string }) {
+        if (!reminder.enabled || notificationSentKeys.includes(reminder.key)) return
+        new Notification(reminder.title, { body: reminder.body, icon: '/favicon.svg' })
+        setNotificationSentKeys((keys) => [...keys.filter((key) => key !== reminder.key), reminder.key])
+      }
+    }, 30000)
+    return () => window.clearInterval(timer)
+  }, [notificationsEnabled, notificationSettings, notificationSentKeys, setNotificationSentKeys])
+
+  useEffect(() => {
+    if (!activePopover) return
+
+    const dismiss = (event: Event) => {
+      const target = event.target as HTMLElement | null
+      if (target?.closest('.top-popover') || target?.closest('[aria-label="Notifications"]') || target?.closest('[aria-label="Profile"]')) return
+      setActivePopover(null)
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setActivePopover(null)
+    }
+    const onScroll = () => setActivePopover(null)
+    const onTouchMove = () => setActivePopover(null)
+    let pointerLeaveTimer: number | undefined
+    const onPointerMove = (event: PointerEvent) => {
+      const target = event.target as HTMLElement | null
+      if (target?.closest('.top-popover') || target?.closest('[aria-label="Notifications"]') || target?.closest('[aria-label="Profile"]')) {
+        window.clearTimeout(pointerLeaveTimer)
+        return
+      }
+      window.clearTimeout(pointerLeaveTimer)
+      pointerLeaveTimer = window.setTimeout(() => setActivePopover(null), 120)
+    }
+
+    document.addEventListener('pointerdown', dismiss)
+    document.addEventListener('pointermove', onPointerMove)
+    document.addEventListener('keydown', onKeyDown)
+    window.addEventListener('scroll', onScroll, true)
+    window.addEventListener('touchmove', onTouchMove, { passive: true })
+
+    return () => {
+      document.removeEventListener('pointerdown', dismiss)
+      document.removeEventListener('pointermove', onPointerMove)
+      document.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener('scroll', onScroll, true)
+      window.removeEventListener('touchmove', onTouchMove)
+    }
+  }, [activePopover])
+
+  useEffect(() => setActivePopover(null), [section])
 
   if (!coverOpen) {
     return (
@@ -138,14 +219,27 @@ function App() {
           ))}
         </nav>
         <div className="top-actions">
-          <button aria-label="Notifications" onClick={() => setActivePopover(activePopover === 'notifications' ? null : 'notifications')}><Bell size={18} /></button>
+          <button aria-label="Notifications" className="notification-button" onClick={() => setActivePopover(activePopover === 'notifications' ? null : 'notifications')}><Bell size={18} /></button>
           <button className="avatar" aria-label="Profile" onClick={() => setActivePopover(activePopover === 'profile' ? null : 'profile')}>{profile?.name?.charAt(0).toUpperCase() || 'M'}</button>
         </div>
         {activePopover && (
           <div className="top-popover">
             <button className="popover-close" aria-label="Close" onClick={() => setActivePopover(null)}><X size={15} /></button>
             {activePopover === 'notifications' && (
-              <><label>Notifications</label><div className="notice-item"><span>✿</span><div><strong>Your 12-day streak</strong><small>One more step in your challenge.</small></div></div><div className="notice-item"><span>♡</span><div><strong>Weekly reflection</strong><small>Ready when you are.</small></div></div></>
+              <>
+                <div className="notifications-heading"><label>Notifications</label></div>
+                <div className="notification-settings">
+                  <span>Browser notifications</span>
+                  <button className={notificationsEnabled?'enabled':''} onClick={requestNotifications}>{notificationsEnabled?'Enabled':'Allow'}</button>
+                </div>
+                {notificationsEnabled && (
+                  <div className="notification-toggles">
+                    {(['dailyPlanner','challengeReminder','weeklyReview'] as const).map((key)=>(
+                      <label key={key}><span>{key==='dailyPlanner'?'Daily planner':key==='challengeReminder'?'Challenge':'Weekly review'}</span><input type="checkbox" checked={notificationSettings[key]} onChange={(event)=>setNotificationSettings({...notificationSettings,[key]:event.target.checked})}/><i /></label>
+                    ))}
+                  </div>
+                )}
+              </>
             )}
             {activePopover === 'profile' && (
               <><div className="profile-card"><div>{profile?.name?.charAt(0).toUpperCase() || 'M'}</div><span><strong>{profile?.name || 'Mia'}</strong><small>{profile?.age ? `${profile.age} · ` : ''}Personal planner</small></span></div>{profile?.bio && <p className="profile-bio">{profile.bio}</p>}<button className="profile-action" onClick={()=>setSection('notes')}>My journal</button><button className="profile-action" onClick={()=>setSection('challenges')}>My challenges</button></>
