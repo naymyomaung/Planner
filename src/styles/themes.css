@@ -90,3 +90,78 @@ html[data-book-design] .planner-toolbar,html[data-book-design] .settings-modal,h
 
 @keyframes snowfall{0%{transform:translate3d(0,-20px,0) rotate(0)}50%{transform:translate3d(18px,45vh,0) rotate(180deg)}100%{transform:translate3d(-12px,95vh,0) rotate(360deg)}}
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.5)}}
+
+/* Global readable text contrast for every theme */
+html[data-theme="default"] .app-shell,
+html[data-theme="cute"] .app-shell,
+html[data-theme="christmas"] .app-shell{
+  color:#30302f;
+}
+html[data-theme="default"] .app-shell h1,
+html[data-theme="default"] .app-shell h2,
+html[data-theme="default"] .app-shell h3,
+html[data-theme="cute"] .app-shell h1,
+html[data-theme="cute"] .app-shell h2,
+html[data-theme="cute"] .app-shell h3,
+html[data-theme="christmas"] .app-shell h1,
+html[data-theme="christmas"] .app-shell h2,
+html[data-theme="christmas"] .app-shell h3,
+html[data-theme="default"] .app-shell strong,
+html[data-theme="cute"] .app-shell strong,
+html[data-theme="christmas"] .app-shell strong,
+html[data-theme="default"] .app-shell b,
+html[data-theme="cute"] .app-shell b,
+html[data-theme="christmas"] .app-shell b,
+html[data-theme="default"] .app-shell label,
+html[data-theme="cute"] .app-shell label,
+html[data-theme="christmas"] .app-shell label{color:#30302f}
+html[data-theme="default"] .app-shell p,
+html[data-theme="cute"] .app-shell p,
+html[data-theme="christmas"] .app-shell p,
+html[data-theme="default"] .app-shell small,
+html[data-theme="cute"] .app-shell small,
+html[data-theme="christmas"] .app-shell small,
+html[data-theme="default"] .app-shell time,
+html[data-theme="cute"] .app-shell time,
+html[data-theme="christmas"] .app-shell time,
+html[data-theme="default"] .eyebrow,
+html[data-theme="cute"] .eyebrow,
+html[data-theme="christmas"] .eyebrow{color:#6d5a56}
+html[data-theme="default"] .app-shell input,
+html[data-theme="cute"] .app-shell input,
+html[data-theme="christmas"] .app-shell input,
+html[data-theme="default"] .app-shell textarea,
+html[data-theme="cute"] .app-shell textarea,
+html[data-theme="christmas"] .app-shell textarea{color:#30302f;background-color:#fffef9}
+html[data-theme="default"] .app-shell button,
+html[data-theme="cute"] .app-shell button,
+html[data-theme="christmas"] .app-shell button{color:#30302f}
+html[data-theme="default"] .app-shell button svg,
+html[data-theme="cute"] .app-shell button svg,
+html[data-theme="christmas"] .app-shell button svg{color:inherit}
+html[data-theme="dark"] .app-shell,
+html[data-theme="dark"] .app-shell h1,
+html[data-theme="dark"] .app-shell h2,
+html[data-theme="dark"] .app-shell h3,
+html[data-theme="dark"] .app-shell strong,
+html[data-theme="dark"] .app-shell b,
+html[data-theme="dark"] .app-shell label,
+html[data-theme="dark"] .app-shell input,
+html[data-theme="dark"] .app-shell textarea,
+html[data-theme="dark"] .app-shell button,
+html[data-theme="dark"] .settings-modal,
+html[data-theme="dark"] .settings-modal strong,
+html[data-theme="dark"] .settings-modal small,
+html[data-theme="dark"] .settings-modal label{color:#f7f4ef}
+html[data-theme="dark"] .app-shell p,
+html[data-theme="dark"] .app-shell small,
+html[data-theme="dark"] .app-shell time,
+html[data-theme="dark"] .eyebrow,
+html[data-theme="dark"] .settings-section-heading small,
+html[data-theme="dark"] .theme-options small,
+html[data-theme="dark"] .book-options small{color:#ded8cf}
+html[data-theme="dark"] .app-shell input,
+html[data-theme="dark"] .app-shell textarea{background:#454452;color:#fff}
+html[data-theme="dark"] .settings-modal button,
+html[data-theme="dark"] .theme-options button,
+html[data-theme="dark"] .book-options button{background:#464554;border-color:#656276;color:#fff}
